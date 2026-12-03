@@ -148,7 +148,7 @@
       const d = anchor && p.lat != null ? km(anchor, p) : null;
       const score = Math.round(100 * popularity(p));
       const why = [];
-      if (p.rating != null) why.push(`Noté ${String(p.rating).replace('.', ',')}`);
+      if (p.rating != null && p.rating >= 4.4 && p.ratingCount >= 100) why.push(`Très bien noté (${String(p.rating).replace('.', ',')} sur ${p.ratingCount} avis)`);
       if (d != null && d < 1.5) why.push(`À ${d < 1 ? Math.round(d * 1000 / 50) * 50 + ' m' : d.toFixed(1).replace('.', ',') + ' km'}`);
       return {...p, score, d, why};
     }).sort((a, b) => b.score - a.score || (a.d ?? 99) - (b.d ?? 99));
