@@ -15,6 +15,13 @@
     guinguette: {l: 'Guinguette', types: ['bar'], q: 'guinguette'},
     resto:      {l: 'Restaurant', types: ['restaurant'], q: 'restaurant'},
     brunch:     {l: 'Brunch et café', types: ['cafe', 'brunch_restaurant'], q: 'brunch'},
+    // sorties culturelles : le type Google impose le genre de lieu (un théâtre, pas un bar près d'un théâtre)
+    theatre:    {l: 'Théâtre', types: ['performing_arts_theater'], q: 'théâtre'},
+    humour:     {l: 'Humour, stand-up', types: ['comedy_club'], q: 'comedy club stand-up'},
+    cinema:     {l: 'Cinéma', types: ['movie_theater'], q: 'cinéma'},
+    musee:      {l: 'Musée', types: ['museum'], q: 'musée'},
+    galerie:    {l: 'Galerie, expo', types: ['art_gallery'], q: 'galerie d’art exposition'},
+    opera:      {l: 'Opéra, salle de concert', types: ['performing_arts_theater', 'concert_hall', 'opera_house'], q: 'salle de concert opéra'},
   };
   // Filtres d'ambiance demandés + contextes.
   const VIBES = {
@@ -187,7 +194,10 @@
 
   /** Comprend une phrase libre (« rooftop pas cher pour un anniv vers Pigalle ouvert tard ») et en tire des filtres. */
   const NLP = {
-    cat: [[/bo[iî]tes?( de nuit)?|\bclubs?\b|discoth[eè]que|nightclub|clubbing/, 'boite'], [/karaok/, 'karaoke'], [/rooftop|sur les toits|avec vue/, 'rooftop'], [/guinguette/, 'guinguette'],
+    cat: [[/stand-?up|humoriste|\bhumour\b|comedy|one[- ]man|one[- ]woman|com[eé]die club/, 'humour'], [/op[eé]ras?\b|philharmoni|symphoni|musique classique|salle de concert|concert hall|\bballet/, 'opera'],
+      [/th[eé][aâ]tres?|\btheaters?\b|pi[eè]ces?\b|com[eé]die musicale|com[eé]dies?\b|\bspectacles?\b|\bplays?\b|\bmusicals?\b/, 'theatre'],
+      [/cin[eé]mas?|\bcin[eé]\b|\bfilms?\b|\bmovies?\b|\bcinemas?\b/, 'cinema'], [/mus[eé]es?|\bmuseums?\b/, 'musee'], [/galeries?|\bexpos?\b|expositions?|exhibitions?|\bgallery\b/, 'galerie'],
+      [/bo[iî]tes?( de nuit)?|\bclubs?\b|discoth[eè]que|nightclub|clubbing/, 'boite'], [/karaok/, 'karaoke'], [/rooftop|sur les toits|avec vue/, 'rooftop'], [/guinguette/, 'guinguette'],
       [/cocktails?|mixolog|speakeasy/, 'cocktails'], [/bars? [àa] vins?|\bvins?\b|cave|\bwine/, 'vins'], [/bi[eè]res?|\bpub\b|pintes?|\bbeers?\b|\bpints?\b/, 'bieres'], [/concerts?|\blive\b|jazz|open mic|\bgigs?\b/, 'live'],
       [/brunch|caf[eé]|go[uû]ter|coffee/, 'brunch'], [/restos?\b|restaurants?|d[iî]ner|d[eé]jeuner|manger|\bdinner|\blunch|\beat\b|\bfood\b/, 'resto'], [/th[eè]me|blind ?test|quiz|d[eé]guis|trivia|fancy dress/, 'theme'], [/bars? dansants?|dance bar/, 'dansant']],
     vibe: [[/pas cher|petit budget|[ée]conomique|bon march[eé]|fauch|\bcheap|budget|affordable/, 'pascher'], [/tard|jusqu'?au bout|after\b|toute la nuit|[2-6] ?h du mat|\blate\b|all night|after hours/, 'tard'],
