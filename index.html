@@ -2788,7 +2788,8 @@ try { $('header.top').appendChild(I18N.button()); I18N.start();
 } catch (e) {}
 if (location.hostname === 'localhost') window.__lr = {get S() { return S; }, setDeals(rows) { DEALS = rows.map(fromRow); dealsLive = true; render(); }, whatsNew, freshStart, showGuide, spShow(list) { spResults = list; renderSportFind(); }};
 net(); buildPlan(); render(); (window.claude && typeof window.claude.use === 'function') ? (initCloud(), authDone(false)) : initWeb();
-function afterGuide() { if (!S.perso.onboarded && !S.perso.skipped && !$('#dlg').open) openWizard(0); else if (!$('#dlg').open) whatsNew(); }
+// Démo : le questionnaire ne s'ouvre plus tout seul à l'arrivée ; la carte « Apprends-moi tes goûts » en haut du Radar le propose.
+function afterGuide() { if (S.perso.onboarded && !$('#dlg').open) whatsNew(); }
 // Ordre du premier lancement : fenêtre de bienvenue → ville et adresse (nouveau compte) → questions
 let authStarted = false;
 authReady.then(signed => setTimeout(() => {
