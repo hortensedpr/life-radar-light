@@ -190,6 +190,15 @@ dialog{max-height:92vh;overflow:auto;border:0;border-radius:18px;padding:0;max-w
 dialog::backdrop{background:rgba(10,8,30,.55)}
 dialog form{padding:18px}
 </style>
+<style>
+/* Grand radar (20/12) : le radar devient le héros de l'en-tête */
+.top:not(.compact){min-height:min(62vh,520px);display:flex;flex-direction:column;justify-content:flex-end}
+.top:not(.compact) .radar{width:min(118vw,640px);height:min(118vw,640px);right:-22%;top:-12%;opacity:.55;pointer-events:none}
+.top:not(.compact) h1{font-size:clamp(48px,13vw,104px);line-height:.92;letter-spacing:-.045em;padding-right:0;max-width:11ch;position:relative}
+.top:not(.compact) #subtitle{font-size:clamp(16px,2.2vw,20px);position:relative}
+.top .status{position:relative}
+@media (min-width:900px){.top:not(.compact) .radar{right:2%;top:50%;transform:translateY(-50%);width:560px;height:560px;opacity:.7}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -377,6 +386,8 @@ dialog form{padding:18px}
 <dialog id="newsDlg" aria-labelledby="newsT"><form method="dialog" id="newsForm"></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/radar-fx.js" defer></script>
+<script src="/fx-kit.js" defer data-root="#main" data-split="header.top h1" data-tilt=".card" data-cursor=".card" data-cursor-label="Go" data-accent="#2b28d4"></script>
 <script src="/anim.js" data-watch="#main" data-items=".card, .rad-h, .list > *, .grid > *" data-magnet="button.primary"></script>
 <script src="/config.js"></script>
 <script src="/reco.js"></script>
