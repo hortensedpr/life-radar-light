@@ -39,5 +39,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/((?!docs/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "life-radar-demo.vercel.app"
+        }
+      ],
+      "destination": "https://life-radar-puce.vercel.app/",
+      "permanent": false
+    }
   ]
 }
